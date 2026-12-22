@@ -1,66 +1,48 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Dejavu Milkshake — Sistem Informasi Penjualan Online UMKM
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Proyek Informatika, Universitas Sanata Dharma. Laravel 12 · SQLite · Midtrans (QRIS & Transfer Bank).
 
-## About Laravel
+## Menjalankan
+```bash
+composer install            # jika folder vendor belum ada
+cp .env.example .env        # jika belum ada .env, lalu: php artisan key:generate
+php artisan migrate         # tambah --seed untuk akun demo + data contoh
+php artisan storage:link    # opsional: foto produk baru kini disimpan di public/images/products
+php artisan serve           # http://127.0.0.1:8000
+php artisan test            # 37 tes otomatis
+```
+> `php artisan migrate:fresh --seed` menghapus seluruh data lalu mengisi data demo.
+> `php artisan db:seed` pada database lama akan MERESET password 4 akun demo (email di bawah) menjadi `password123`.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Akun demo (hasil `--seed`, password: `password123`)
+| Role | Email | Akses |
+|---|---|---|
+| Admin | admin@dejavumilkshake.com | Produk, kategori, promo, pesanan, kasir, laporan, grafik |
+| Kasir | kasir@dejavumilkshake.com | Transaksi offline + struk, pesanan & update status |
+| Owner | owner@dejavumilkshake.com | Dashboard, laporan (harian/mingguan/bulanan, cetak, CSV), grafik |
+| Customer | customer@dejavumilkshake.com | Menu, keranjang, checkout, pesanan saya, riwayat, profil |
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Login memakai **email atau nomor telepon**.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Pemetaan use case → fitur
+| Use case | Lokasi |
+|---|---|
+| RA-01 Registrasi (+OTP, kedaluwarsa, kirim ulang) | `/register`, `AuthController` |
+| LGn-02 Login · UC-AU-02 Logout (pop-up konfirmasi) | `/login`, `partials/logout-modal` |
+| UC-AU-01 Kelola Profil | `/profil` |
+| UC-PJ-05 Daftar Produk (+cari, kategori) | `/menu` |
+| UC-PJ-01 Keranjang · UC-PJ-02/07 Checkout/Transaksi Online | `/keranjang`, `/checkout` |
+| UC-PJ-03 Status Pesanan · UC-PJ-04 Riwayat | `/pesanan`, `/riwayat` |
+| UC-PJ-06 Transaksi Offline | `/panel/kasir` (+ struk, tombol BATAL) |
+| UC-MP-01 Kelola Produk · UC-MP-02 Kelola Promo | `/panel/produk`, `/panel/kategori`, `/panel/promo` |
+| UC-MP-03 Update Status Pesanan | `/panel/pesanan/{id}` |
+| UC-MP-04 Laporan · UC-MP-05 Grafik | `/panel/laporan`, `/panel/grafik` |
 
-## Learning Laravel
+Alur status: **Diterima → Diproses → Pengiriman → Selesai** (atau Dibatalkan; stok dikembalikan sekali saja).
+Transaksi offline langsung Selesai & Lunas. Promo: diskon % atau bundle (Beli X Gratis Y), hanya dalam periode aktif.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
-
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Catatan
+- **OTP**: belum ada gateway SMS/email. Kode dikirim lewat `Mail` (driver `log` → `storage/logs/laravel.log`) dan, saat `APP_DEBUG=true`, ditampilkan di layar. Matikan `APP_DEBUG` di produksi dan atur `MAIL_*`.
+- **Midtrans**: isi `MIDTRANS_SERVER_KEY`, `MIDTRANS_CLIENT_KEY`, `MIDTRANS_IS_PRODUCTION` di `.env`; atur Notification URL ke `https://domain-anda/midtrans/notification`. Tanpa key, pesanan QRIS/Transfer tetap tersimpan dan admin bisa memakai tombol **Tandai Lunas**.
+- Cash online = bayar di tempat (COD): otomatis Lunas saat pesanan diselesaikan.
+- Hasil tes memakai database memori (`phpunit.xml`), tidak menyentuh `database.sqlite`.

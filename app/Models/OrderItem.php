@@ -11,11 +11,7 @@ class OrderItem extends Model
     use HasFactory;
 
     protected $fillable = [
-        'order_id',
-        'product_id',
-        'quantity',
-        'unit_price',
-        'subtotal',
+        'order_id', 'product_id', 'quantity', 'unit_price', 'subtotal', 'discount_amount', 'promo_name',
     ];
 
     protected function casts(): array
@@ -24,6 +20,7 @@ class OrderItem extends Model
             'quantity' => 'integer',
             'unit_price' => 'decimal:2',
             'subtotal' => 'decimal:2',
+            'discount_amount' => 'decimal:2',
         ];
     }
 
